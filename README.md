@@ -15,10 +15,11 @@ https://sinateimouri84-stack.github.io
 - Typed Home-page greeting and glitch text effect
 - Scroll progress bar and back-to-top control
 - Interactive About-page terminal tabs
-- Animated quick-facts strip
-- Three project cards with YouTube thumbnails and expandable role details
+- Centered, responsive About-page quick facts
+- Wide project cards with supplied cover images, video fallbacks and expandable role details
+- Optional canvas driving game on the Home page with keyboard and touch controls
 - Smooth page transitions and scroll-reveal effects
-- Automatic profile-photo fallback when `images/profile.jpg` is absent
+- Profile-photo and project-cover fallbacks when preferred image files are absent
 
 ## Folder structure
 
@@ -30,14 +31,18 @@ https://sinateimouri84-stack.github.io
 |-- css/
 |   `-- style.css
 |-- js/
-|   `-- main.js
+|   |-- main.js
+|   `-- game.js
 |-- images/
-|   `-- profile.jpg
+|   |-- profile.jpg.JPG
+|   |-- project1.JPG
+|   |-- project2.PNG
+|   `-- project3.PNG
 `-- README.md
 ```
 
 The site uses plain HTML, CSS and JavaScript only. It does not require a framework, package manager or build tool and can be hosted directly by GitHub Pages.
 
-## Profile photo
+## Images
 
-Add an optional personal photo at `images/profile.jpg`. Until the image is added, the Home page displays a terminal-style placeholder.
+The Home page looks for `images/profile.jpg`, then the supplied `images/profile.jpg.JPG`, and displays a terminal-style placeholder if neither photo is available. Each project card looks for its matching `images/project1.jpg`, `images/project2.jpg` or `images/project3.jpg`, then tries the supplied alternate-extension image, and finally the matching YouTube thumbnail.

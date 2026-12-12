@@ -38,11 +38,11 @@
     });
   }
 
-  document.querySelectorAll('a[href$=".html"]').forEach(function (link) {
+  document.querySelectorAll("a[href]").forEach(function (link) {
     link.addEventListener("click", function (event) {
       if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       var target = link.getAttribute("href");
-      if (!target || target.charAt(0) === "#") return;
+      if (!target || target.charAt(0) === "#" || target.slice(-5) !== ".html") return;
       event.preventDefault();
       document.body.classList.add("page-leaving");
       window.setTimeout(function () { window.location.href = target; }, 200);
@@ -139,6 +139,7 @@
       var extra = role && role.querySelector(".role-extra");
       if (!extra) return;
       var isOpen = extra.classList.toggle("open");
+      extra.setAttribute("aria-hidden", String(!isOpen));
       button.textContent = isOpen ? "Show less" : "Read more";
       button.setAttribute("aria-expanded", String(isOpen));
     });

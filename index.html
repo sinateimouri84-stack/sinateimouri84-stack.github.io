@@ -55,6 +55,39 @@
       </div>
     </section>
 
+    <section class="game-section container reveal" aria-labelledby="game-title">
+      <div class="game-heading">
+        <p class="eyebrow">&gt; optional side quest</p>
+        <h2 id="game-title">Play: Road to Hour of Code</h2>
+        <p>Drive from ADA University to a school, collect code symbols, and avoid traffic on the way to teach students.</p>
+      </div>
+      <div class="game-shell terminal-card">
+        <div class="terminal-bar">
+          <span class="terminal-dot red"></span><span class="terminal-dot yellow"></span><span class="terminal-dot green"></span>
+          <span class="terminal-title">road-to-hour-of-code.game</span>
+        </div>
+        <div class="game-status">
+          <span>Distance: <strong id="game-distance">1,000 m</strong></span>
+          <span>Code points: <strong id="game-score">0</strong></span>
+        </div>
+        <div class="game-stage">
+          <canvas id="road-game" class="game-canvas" aria-label="Road game. Use arrow keys or A and D to steer, and W and S to move vertically." tabindex="0"></canvas>
+          <div id="game-screen" class="game-screen" role="status" aria-live="polite">
+            <h3 id="game-screen-title">Ready for the road?</h3>
+            <p id="game-screen-message">Use the arrow keys or A and D to steer. Collect code symbols and avoid traffic. Touch controls are below.</p>
+            <button id="game-start" class="button" type="button">Start</button>
+          </div>
+        </div>
+        <div class="game-controls" aria-label="Touch controls">
+          <button type="button" data-game-direction="up" aria-label="Move up">↑</button>
+          <div>
+            <button type="button" data-game-direction="left" aria-label="Steer left">←</button>
+            <button type="button" data-game-direction="down" aria-label="Move down">↓</button>
+            <button type="button" data-game-direction="right" aria-label="Steer right">→</button>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <button class="matrix-toggle" type="button" aria-label="Turn off background animation" aria-pressed="true">01</button>
@@ -72,5 +105,6 @@
   </footer>
 
   <script src="js/main.js"></script>
+  <script src="js/game.js"></script>
 </body>
 </html>
