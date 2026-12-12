@@ -1,39 +1,167 @@
-// Set the footer year on every page.
-var yearElement = document.getElementById("year");
-if (yearElement) {
-  yearElement.textContent = new Date().getFullYear();
-}
+// Shared interactions used across the portfolio.
+(function () {
+  "use strict";
 
-// Open and close the mobile navigation menu.
-var navToggle = document.querySelector(".nav-toggle");
-var navLinks = document.querySelector(".nav-links");
+  var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-if (navToggle && navLinks) {
-  navToggle.addEventListener("click", function () {
-    var isOpen = navLinks.classList.toggle("open");
-    navToggle.setAttribute("aria-expanded", String(isOpen));
-  });
+  var yearElement = document.getElementById("year");
+  if (yearElement) yearElement.textContent = new Date().getFullYear();
 
-  navLinks.addEventListener("click", function (event) {
-    if (event.target.matches("a")) {
-      navLinks.classList.remove("open");
-      navToggle.setAttribute("aria-expanded", "false");
-    }
-  });
-}
-
-// Show a clean placeholder if images/profile.jpg has not been added yet.
-var profilePhoto = document.getElementById("profile-photo");
-var photoPlaceholder = document.getElementById("photo-placeholder");
-
-if (profilePhoto && photoPlaceholder) {
-  profilePhoto.addEventListener("error", function () {
-    profilePhoto.hidden = true;
-    photoPlaceholder.hidden = false;
-  });
-
-  if (profilePhoto.complete && profilePhoto.naturalWidth === 0) {
-    profilePhoto.hidden = true;
-    photoPlaceholder.hidden = false;
+  var navToggle = document.querySelector(".nav-toggle");
+  var navLinks = document.querySelector(".nav-links");
+  if (navToggle && navLinks) {
+    navToggle.addEventListener("click", function () {
+      var isOpen = navLinks.classList.toggle("open");
+      navToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+    navLinks.addEventListener("click", function (event) {
+      if (event.target.matches("a")) {
+        navLinks.classList.remove("open");
+        navToggle.setAttribute("aria-expanded", "false");
+      }
+    });
   }
-}
+
+  var progress = document.querySelector(".scroll-progress");
+  var backToTop = document.querySelector(".back-to-top");
+  function updateScroll() {
+    var scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    var percent = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+    if (progress) progress.style.width = percent + "%";
+    if (backToTop) backToTop.classList.toggle("visible", window.scrollY > 450);
+  }
+  window.addEventListener("scroll", updateScroll, { passive: true });
+  updateScroll();
+  if (backToTop) {
+    backToTop.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+    });
+  }
+
+  document.querySelectorAll('a[href$=".html"]').forEach(function (link) {
+    link.addEventListener("click", function (event) {
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      var target = link.getAttribute("href");
+      if (!target || target.charAt(0) === "#") return;
+      event.preventEvent || event.preventDefault();
+      document.body.classList.add("page-leaving");
+      window.setTimeout(function () { window.location.href = target; }, 200);
+    });
+  });
+
+  var revealItems = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window && !reducedMotion) {
+    var revealObserver = new IntersectionObserver(function (entries, observer) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealItems.forEach(function (item) { revealObserver.observe(item); });
+  } else {
+    revealItems.forEach(function (item) { item.classList.add("visible"); });
+  }
+
+  var profilePhoto = document.getElementById("profile-photo");
+  var photoPlaceholder = document.getElementById("photo-placeholder");
+  if (profilePhoto && photoPlaceholder) {
+    function showPlaceholder() {
+      profilePhoto.hidden = true;
+      photoPlaceholder.hidden = false;
+    }
+    profilePhoto.addEventListener("error", showPlaceholder);
+    if (profilePhoto.complete && profilePhoto.naturalWidth === 0) showPlaceholder();
+  }
+
+  var typingElement = document.querySelector(".typing-text");
+  if (typingElement) {
+    var greeting = "Hi, I'm Sina!";
+    if (reducedMotion) {
+      typingElement.textContent = greeting;
+    } else {
+      typingElement.textContent = "";
+      var index = 0;
+      function typeNext() {
+        typingElement.textContent += greeting.charAt(index);
+        index += 1;
+        if (index < greeting.length) window.setTimeout(typeNext, 85);
+      }
+      window.setTimeout(typeNext, 260);
+    }
+  }
+
+  var tabs = document.querySelectorAll(".about-tab");
+  var panels = document.querySelectorAll(".tab-panel");
+  tabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      var panelId = tab.getAttribute("aria-controls");
+      tabs.forEach(function (item) {
+        item.classList.remove("active");
+        item.setAttribute("aria-selected", "false");
+      });
+      panels.forEach(function (panel) { panel.classList.remove("active"); });
+      tab.classList.add("active");
+      tab.setAttribute("aria-selected", "true");
+      var panel = document.getElementById(panelId);
+      if (panel) panel.classList.add("active");
+    });
+  });
+
+  document.querySelectorAll(".role-toggle").forEach(function (button) {
+    button.addEventListener("click", function () {
+      var extra = button.parentElement.querySelector(".role-extra");
+      var isOpen = extra.classList.toggle("open");
+      button.textContent = isOpen ? "Show less" : "Read more";
+      button.setAttribute("aria-expanded", String(isOpen));
+    });
+  });
+
+  var canvas = document.getElementById("matrix-canvas");
+  var toggle = document.querySelector(".matrix-toggle");
+  var ctx = canvas ? canvas.getContext("2d") : null;
+  var animationFrame = null;
+  var columns = [];
+  var fontSize = 14;
+  var enabled = !reducedMotion;
+
+  function sizeCanvas() {
+    if (!canvas || !ctx) return;
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    columns = Array(Math.ceil(canvas.width / fontSize)).fill(1);
+  }
+
+  function drawMatrix() {
+    if (!canvas || !ctx || !enabled) return;
+    ctx.fillStyle = "rgba(7, 11, 9, 0.06)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#39ff88";
+    ctx.font = fontSize + "px monospace";
+    for (var i = 0; i < columns.length; i++) {
+      var char = "01{}/<>#".charAt(Math.floor(Math.random() * 10));
+      ctx.fillText(char, i * fontSize, columns[i] * fontSize);
+      if (columns[i] * fontSize > canvas.height && Math.random() > 0.975) columns[i] = 0;
+      columns[i]++;
+    }
+    animationFrame = window.requestAnimationFrame(drawMatrix);
+  }
+
+  if (canvas && ctx) {
+    sizeCanvas();
+    window.addEventListener("resize", sizeCanvas);
+    if (enabled) drawMatrix();
+  }
+  if (toggle) {
+    toggle.setAttribute("aria-pressed", String(enabled));
+    toggle.addEventListener("click", function () {
+      enabled = !enabled;
+      toggle.setAttribute("aria-pressed", String(enabled));
+      toggle.textContent = enabled ? "01" : "OFF";
+      toggle.setAttribute("aria-label", enabled ? "Turn off background animation" : "Turn on background animation");
+      if (enabled) drawMatrix();
+      else if (animationFrame) window.cancelAnimationFrame(animationFrame);
+    });
+  }
+})();
