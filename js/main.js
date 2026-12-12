@@ -155,6 +155,8 @@
   }
   if (toggle) {
     toggle.setAttribute("aria-pressed", String(enabled));
+    toggle.textContent = enabled ? "01" : "OFF";
+    toggle.setAttribute("aria-label", enabled ? "Turn off background animation" : "Turn on background animation");
     toggle.addEventListener("click", function () {
       enabled = !enabled;
       toggle.setAttribute("aria-pressed", String(enabled));
