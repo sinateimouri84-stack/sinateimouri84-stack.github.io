@@ -334,13 +334,13 @@
 
     context.save();
     context.shadowColor = color;
-    context.shadowBlur = isPlayer ? 13 : 4;
+    context.shadowBlur = isPlayer ? 13 : 0;
     context.fillStyle = color;
     roundRect(x - carWidth / 2, y, carWidth, carHeight, Math.max(5, carWidth * 0.18));
     context.restore();
     context.fillStyle = isPlayer ? "#10291b" : "#18221d";
     roundRect(x - carWidth * 0.31, y + carHeight * 0.24, carWidth * 0.62, carHeight * 0.28, 4);
-    drawHeadlights(x, y, carWidth, carHeight, isPlayer ? "#dfff9c" : "#ffd98e");
+    if (isPlayer) drawHeadlights(x, y, carWidth, carHeight, "#dfff9c");
   }
 
   function drawTokens(time) {
