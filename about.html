@@ -8,6 +8,8 @@
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+  <canvas id="matrix-canvas" aria-hidden="true"></canvas>
+  <div class="scroll-progress" aria-hidden="true"></div>
   <header class="site-header">
     <nav class="nav container" aria-label="Main navigation">
       <a class="brand" href="index.html" aria-label="Sina Teimouri home">Sina Teimouri</a>
@@ -27,32 +29,67 @@
 
   <main>
     <section class="page-heading container">
-      <p class="eyebrow">About me</p>
-      <h1>My background</h1>
+      <p class="eyebrow">$ cat about.txt</p>
+      <h1 class="reveal">My story<span class="terminal-cursor">_</span></h1>
+      <p class="welcome-line reveal">Welcome to my personal website! Here, you can learn more about me, my interests, my education, and my journey.</p>
     </section>
 
-    <section class="content-grid container">
-      <article class="content-card">
-        <h2>Education</h2>
-        <p>I am an Information Technology student at ADA University. I am interested in technology and cybersecurity and want to continue developing my skills in the IT field.</p>
-      </article>
+    <section class="quick-facts container reveal" aria-label="Quick facts">
+      <div class="fact"><strong>IT student</strong><span>ADA University</span></div>
+      <div class="fact"><strong>10+ years</strong><span>Baku</span></div>
+      <div class="fact"><strong>3 medals</strong><span>Badminton</span></div>
+      <div class="fact"><strong>Volunteer</strong><span>ADA University</span></div>
+    </section>
 
-      <article class="content-card">
-        <h2>Living in Baku</h2>
-        <p>I have spent several years living in Baku, Azerbaijan. Living here has helped me gain experience with different cultures and perspectives.</p>
-      </article>
-
-      <article class="content-card">
-        <h2>Interests and activities</h2>
-        <p>I am passionate about learning new things and exploring technology. My course activities have also given me opportunities to work on electronics, coding lessons and robotics.</p>
-      </article>
-
-      <article class="content-card">
-        <h2>My goals</h2>
-        <p>My goal is to gain more knowledge and experience in the IT field and build a successful career in the future.</p>
-      </article>
+    <section class="about-terminal container terminal-card reveal" aria-label="About Sina">
+      <div class="terminal-bar">
+        <span class="terminal-dot red"></span><span class="terminal-dot yellow"></span><span class="terminal-dot green"></span>
+        <span class="terminal-title">sina@portfolio:~/about</span>
+      </div>
+      <div class="about-tabs" role="tablist" aria-label="About sections">
+        <button class="about-tab active" id="tab-who" role="tab" aria-selected="true" aria-controls="panel-who">Who I am</button>
+        <button class="about-tab" id="tab-education" role="tab" aria-selected="false" aria-controls="panel-education">Education</button>
+        <button class="about-tab" id="tab-baku" role="tab" aria-selected="false" aria-controls="panel-baku">Journey in Baku</button>
+        <button class="about-tab" id="tab-sports" role="tab" aria-selected="false" aria-controls="panel-sports">Sports</button>
+        <button class="about-tab" id="tab-volunteering" role="tab" aria-selected="false" aria-controls="panel-volunteering">Volunteering</button>
+        <button class="about-tab" id="tab-goals" role="tab" aria-selected="false" aria-controls="panel-goals">Goals</button>
+      </div>
+      <div class="tab-content">
+        <article class="tab-panel active" id="panel-who" role="tabpanel" aria-labelledby="tab-who">
+          <h2>&gt; who_am_i</h2>
+          <p>I have been living in Baku, Azerbaijan, for over 10 years. During this time, I have experienced many new things, learned a lot, explored different opportunities, and made many great friends. Baku has become much more than just a place where I live; it has become my home. After spending more than a decade here, I honestly cannot imagine living anywhere else. This city has become a special part of my life, and I feel deeply connected to it.</p>
+        </article>
+        <article class="tab-panel" id="panel-education" role="tabpanel" aria-labelledby="tab-education">
+          <h2>&gt; education.log</h2>
+          <p>I'm passionate about learning new things, exploring technology, and continuously improving my skills. Studying at ADA University gives me the opportunity to challenge myself, gain new knowledge, and grow both academically and personally. University life has also allowed me to meet new people, work with others, and experience new challenges.</p>
+        </article>
+        <article class="tab-panel" id="panel-baku" role="tabpanel" aria-labelledby="tab-baku">
+          <h2>&gt; cd ./baku</h2>
+          <p>I have been living in Baku, Azerbaijan, for over 10 years. During this time, I have experienced many new things, learned a lot, explored different opportunities, and made many great friends. Baku has become much more than just a place where I live; it has become my home. After spending more than a decade here, I honestly cannot imagine living anywhere else. This city has become a special part of my life, and I feel deeply connected to it.</p>
+        </article>
+        <article class="tab-panel" id="panel-sports" role="tabpanel" aria-labelledby="tab-sports">
+          <h2>&gt; ./sports_activity</h2>
+          <p>Sports have always been an important part of my life. I really enjoy staying active, trying different sports, and challenging myself physically. At ADA University, my favorite club is the Sports Club, and I always try to take part in as many sports events, activities, and competitions as possible.</p>
+          <p>Over the years, I have learned and participated in several different sports. One of my most significant experiences was badminton, which I played professionally for three years. During that time, I participated in tournaments in Baku and the Republic-level competitions, earning three medals.</p>
+          <p>Sports have taught me the importance of discipline, teamwork, consistency, and determination. I believe staying active is not only good for physical health but also helps build confidence and develop a positive mindset.</p>
+        </article>
+        <article class="tab-panel" id="panel-volunteering" role="tabpanel" aria-labelledby="tab-volunteering">
+          <h2>&gt; volunteering.status</h2>
+          <p>Volunteering is another activity that I truly enjoy. I started volunteering at ADA University during my first semester, and it has quickly become something I would like to continue doing in the future.</p>
+          <p>So far, I have had the opportunity to volunteer at several ADA University events, where I have helped with different activities and event organization.</p>
+          <p>For me, volunteering is more than just helping at events. It is a great opportunity to meet new people, build connections, improve my communication skills, and become more involved in the university community. It also allows me to gain new experiences, take on responsibilities, and learn how to work with different people.</p>
+          <p>I hope to continue volunteering, participate in more events, and make a positive contribution to my university community.</p>
+        </article>
+        <article class="tab-panel" id="panel-goals" role="tabpanel" aria-labelledby="tab-goals">
+          <h2>&gt; future_target</h2>
+          <p>My main goal is to develop my knowledge and experience in the field of Information Technology, especially in cybersecurity. I enjoy discovering how technology works, solving problems, and exploring new ideas. I believe that learning is a continuous journey, and I'm always looking for opportunities to improve myself, gain practical experience, and prepare for a successful future career.</p>
+        </article>
+      </div>
     </section>
   </main>
+
+  <button class="matrix-toggle" type="button" aria-label="Turn off background animation" aria-pressed="true">01</button>
+  <button class="back-to-top" type="button" aria-label="Back to top">↑</button>
 
   <footer class="site-footer">
     <div class="container footer-content">
