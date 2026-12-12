@@ -43,7 +43,7 @@
       if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       var target = link.getAttribute("href");
       if (!target || target.charAt(0) === "#") return;
-      event.preventEvent || event.preventDefault();
+      event.preventDefault();
       document.body.classList.add("page-leaving");
       window.setTimeout(function () { window.location.href = target; }, 200);
     });
