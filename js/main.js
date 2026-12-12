@@ -150,7 +150,7 @@
   var ctx = canvas ? canvas.getContext("2d") : null;
   var animationFrame = null;
   var columns = [];
-  var fontSize = 14;
+  var fontSize = 17;
   var enabled = !reducedMotion;
 
   function sizeCanvas() {
@@ -162,13 +162,21 @@
 
   function drawMatrix() {
     if (!canvas || !ctx || !enabled) return;
-    ctx.fillStyle = "rgba(7, 11, 9, 0.06)";
+    ctx.fillStyle = "rgba(7, 11, 9, 0.1)";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.fillStyle = "#39ff88";
+    ctx.fillStyle = "rgba(57, 255, 136, 0.82)";
     ctx.font = fontSize + "px monospace";
     for (var i = 0; i < columns.length; i++) {
-      var char = "01{}/<>#".charAt(Math.floor(Math.random() * 10));
-      ctx.fillText(char, i * fontSize, columns[i] * fontSize);
+      var char = "01{}/<>#".charAt(Math.floor(Math.random() * 8));
+      var x = i * fontSize;
+      var y = columns[i] * fontSize;
+      ctx.shadowColor = "#39ff88";
+      ctx.shadowBlur = 10;
+      ctx.fillStyle = "#caffdc";
+      ctx.fillText(char, x, y);
+      ctx.shadowBlur = 0;
+      ctx.fillStyle = "rgba(57, 255, 136, 0.82)";
+      ctx.fillText("01{}/<>#".charAt(Math.floor(Math.random() * 8)), x, y - fontSize);
       if (columns[i] * fontSize > canvas.height && Math.random() > 0.975) columns[i] = 0;
       columns[i]++;
     }
