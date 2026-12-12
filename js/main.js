@@ -198,7 +198,10 @@
       toggle.textContent = enabled ? "01" : "OFF";
       toggle.setAttribute("aria-label", enabled ? "Turn off background animation" : "Turn on background animation");
       if (enabled) drawMatrix();
-      else if (animationFrame) window.cancelAnimationFrame(animationFrame);
+      else {
+        if (animationFrame) window.cancelAnimationFrame(animationFrame);
+        if (ctx && canvas) ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
     });
   }
 })();
