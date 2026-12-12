@@ -36,14 +36,16 @@
           <span class="terminal-dot green"></span>
           <span class="terminal-title">profile.jpg</span>
         </div>
-        <img id="profile-photo" src="images/profile.jpg" alt="Sina Teimouri">
-        <div id="photo-placeholder" class="photo-placeholder" hidden>
-          <div class="avatar-ring">ST</div>
-          <small>~/profile/image.jpg</small>
+        <div class="profile-photo-frame">
+          <img id="profile-photo" src="images/profile.jpg" data-local-fallback="images/profile.jpg.JPG" alt="Sina Teimouri">
+          <div id="photo-placeholder" class="photo-placeholder" hidden>
+            <div class="avatar-ring">ST</div>
+            <small>~/profile/image.jpg</small>
+          </div>
         </div>
       </div>
       <div class="hero-content reveal">
-        <p class="eyebrow">$ whoami</p>
+        <p class="eyebrow">&gt; whoami</p>
         <h1 class="typing-text glitch" data-text="Hi, I'm Sina!" aria-label="Hi, I'm Sina!"></h1>
         <p class="hero-lead">I'm an Information Technology student at ADA University with a strong interest in technology and cybersecurity.</p>
         <div class="hero-actions">
@@ -52,6 +54,7 @@
         </div>
       </div>
     </section>
+
   </main>
 
   <button class="matrix-toggle" type="button" aria-label="Turn off background animation" aria-pressed="true">01</button>

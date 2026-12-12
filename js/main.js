@@ -67,13 +67,37 @@
   var profilePhoto = document.getElementById("profile-photo");
   var photoPlaceholder = document.getElementById("photo-placeholder");
   if (profilePhoto && photoPlaceholder) {
-    function showPlaceholder() {
-      profilePhoto.hidden = true;
-      photoPlaceholder.hidden = false;
+    function handleProfileError() {
+      if (profilePhoto.dataset.localFallback) {
+        profilePhoto.src = profilePhoto.dataset.localFallback;
+        profilePhoto.dataset.localFallback = "";
+      } else {
+        profilePhoto.hidden = true;
+        photoPlaceholder.hidden = false;
+      }
     }
-    profilePhoto.addEventListener("error", showPlaceholder);
-    if (profilePhoto.complete && profilePhoto.naturalWidth === 0) showPlaceholder();
+    profilePhoto.addEventListener("error", handleProfileError);
+    if (profilePhoto.complete && profilePhoto.naturalWidth === 0) handleProfileError();
   }
+
+  document.querySelectorAll(".project-image img").forEach(function (image) {
+    image.addEventListener("error", function () {
+      if (image.dataset.localFallback) {
+        image.src = image.dataset.localFallback;
+        image.dataset.localFallback = "";
+      } else if (image.dataset.videoFallback) {
+        image.src = image.dataset.videoFallback;
+        image.dataset.videoFallback = "";
+      } else {
+        image.hidden = true;
+        var fallback = image.parentElement.querySelector(".image-fallback");
+        if (fallback) fallback.hidden = false;
+      }
+    });
+    if (image.complete && image.naturalWidth === 0) {
+      image.dispatchEvent(new Event("error"));
+    }
+  });
 
   var typingElement = document.querySelector(".typing-text");
   if (typingElement) {
@@ -111,7 +135,9 @@
 
   document.querySelectorAll(".role-toggle").forEach(function (button) {
     button.addEventListener("click", function () {
-      var extra = button.parentElement.querySelector(".role-extra");
+      var role = button.closest(".my-role");
+      var extra = role && role.querySelector(".role-extra");
+      if (!extra) return;
       var isOpen = extra.classList.toggle("open");
       button.textContent = isOpen ? "Show less" : "Read more";
       button.setAttribute("aria-expanded", String(isOpen));
